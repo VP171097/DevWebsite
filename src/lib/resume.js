@@ -3,7 +3,7 @@
  * file can be swapped by editing landing.json alone. Hard-coding it in each
  * link meant every new résumé needed the same edit in several components.
  */
-export const RESUME_FALLBACK = "/Vivek_Pandey_Data_Engineer.pdf";
+export const RESUME_FALLBACK = "/Vivek_Pandey_Resume.pdf";
 
 /** "/a/b/Vivek_Pandey_Data_Engineer.pdf" -> "Vivek_Pandey_Data_Engineer.pdf" */
 export const resumeFileName = (link) => {
