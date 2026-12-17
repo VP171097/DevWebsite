@@ -33,6 +33,24 @@ const getAssetHref = (path) => {
   return `${import.meta.env.BASE_URL}${clean}`;
 };
 
+/**
+ * Dates in the config are free text ("April 2025", "2023", "March 2022").
+ * Turn one into a sortable number; anything unparseable sorts last.
+ */
+const dateValue = (raw) => {
+  if (!raw) return -Infinity;
+  const text = String(raw).trim();
+  const year = text.match(/\b(19|20)\d{2}\b/);
+  if (!year) return -Infinity;
+  const MONTHS = [
+    "jan", "feb", "mar", "apr", "may", "jun",
+    "jul", "aug", "sep", "oct", "nov", "dec",
+  ];
+  const lower = text.toLowerCase();
+  const monthIdx = MONTHS.findIndex((m) => lower.includes(m));
+  return Number(year[0]) * 12 + (monthIdx >= 0 ? monthIdx : 0);
+};
+
 const Achievements = () => {
   const { config, loading } = useConfig();
   const achievementsConfig = config.achievements || config.certifications;
@@ -76,6 +94,13 @@ const Achievements = () => {
       return matchCategory && matchSearch;
     });
   }, [items, activeCategory, searchQuery]);
+
+  // The timeline reads as a chronology, so it is always newest first.
+  // The grid keeps the order curated in the config.
+  const timelineItems = useMemo(
+    () => [...filteredItems].sort((a, b) => dateValue(b.date) - dateValue(a.date)),
+    [filteredItems]
+  );
 
   if (loading || !achievementsConfig) {
     return (
@@ -401,7 +426,7 @@ const Achievements = () => {
           /* CHRONOLOGICAL TIMELINE VIEW */
           /* ============================================================ */
           <div className="relative border-l-2 border-amber-400/40 ml-4 sm:ml-8 pl-6 sm:pl-8 space-y-8 py-2">
-            {filteredItems.map((item) => {
+            {timelineItems.map((item) => {
               const pdfUrl = getAssetHref(item.pdfFile || item.imageFile);
 
               return (
