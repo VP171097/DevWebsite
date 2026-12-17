@@ -4,6 +4,7 @@ import { useConfig } from "@/context/ConfigContext";
 import { resumeFileName, RESUME_FALLBACK } from "@/lib/resume";
 import { useTheme } from "@/context/ThemeContext";
 import { Menu, X, Sun, Moon, Download, Github } from "lucide-react";
+import BrandMark from "@/components/ui/BrandMark";
 
 const Header = () => {
   const { config, loading } = useConfig();
@@ -40,8 +41,8 @@ const Header = () => {
           duration={600}
           className="text-white font-bold text-sm sm:text-base tracking-[0.18em] uppercase cursor-pointer flex items-center gap-2"
         >
-          <span className="w-2 h-2 rounded-full bg-amber-400" />
-          <span>{config.sidebar?.name || "Vivek Pandey"}</span>
+          <BrandMark size={26} className="shrink-0" />
+          <span className="grad-text">{config.sidebar?.name || "Vivek Pandey"}</span>
         </Link>
 
         <div className="flex items-center gap-2">
@@ -122,8 +123,8 @@ const Header = () => {
           duration={600}
           className="btn-cine text-white font-bold text-sm tracking-[0.2em] uppercase cursor-pointer flex items-center gap-2 shrink-0"
         >
-          <span className="w-2 h-2 rounded-full bg-amber-400" />
-          <span>{config.sidebar?.name || "Vivek Pandey"}</span>
+          <BrandMark size={26} className="shrink-0" />
+          <span className="grad-text">{config.sidebar?.name || "Vivek Pandey"}</span>
         </Link>
 
         <nav aria-label="Primary" className="flex items-center gap-0.5">

@@ -3,14 +3,12 @@ import {
   FaEnvelope,
   FaPhoneAlt,
   FaMapMarkerAlt,
-  FaGithub,
 } from "react-icons/fa";
-import { Clock, BookOpen, Users, GitCommit, ExternalLink } from "lucide-react";
+import { Clock } from "lucide-react";
 
 import ContactItem from "@/components/layouts/ContactItem";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { useConfig } from "@/context/ConfigContext";
-import { fetchGitHubUser, fetchGitHubContributions } from "@/lib/github";
 
 const iconMap = {
   email: FaEnvelope,
@@ -42,34 +40,6 @@ const computeRemainingNoticeDays = (noticeConfig) => {
 const Sidebar = () => {
   const { config, loading } = useConfig();
   const sidebarConfig = config.sidebar;
-  const githubUsername = sidebarConfig?.githubUsername;
-
-  const [githubStats, setGithubStats] = useState({
-    publicRepos: null,
-    followers: null,
-    contributions: null,
-  });
-
-  useEffect(() => {
-    if (!githubUsername) return;
-    let isMounted = true;
-
-    Promise.all([
-      fetchGitHubUser(githubUsername),
-      fetchGitHubContributions(githubUsername),
-    ]).then(([user, contributions]) => {
-      if (!isMounted) return;
-      setGithubStats((prev) => ({
-        publicRepos: user?.publicRepos ?? prev.publicRepos,
-        followers: user?.followers ?? prev.followers,
-        contributions: contributions ?? prev.contributions,
-      }));
-    });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [githubUsername]);
 
   if (loading || !sidebarConfig)
     return <div className="text-white p-4">Loading Sidebar...</div>;
@@ -145,65 +115,6 @@ const Sidebar = () => {
           })}
         </div>
 
-        {/* GitHub Username + Stats */}
-        {githubUsername && (
-          <>
-            <div className="border-t border-neutral-800 w-full my-3"></div>
-
-            <a
-              href={`https://github.com/${githubUsername}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-3 w-full px-1 py-0.5 mb-2"
-            >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="bg-[#141414] border border-neutral-800 p-2 rounded-xl shadow-md shrink-0 group-hover:border-amber-400/40 transition">
-                  <FaGithub className="text-amber-400 w-3.5 h-3.5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[10px] text-gray-400 font-semibold tracking-wider uppercase">
-                    GitHub
-                  </p>
-                  <p className="text-xs md:text-sm font-medium text-white group-hover:text-amber-300 transition truncate">
-                    @{githubUsername}
-                  </p>
-                </div>
-              </div>
-              <ExternalLink
-                size={13}
-                className="text-neutral-500 group-hover:text-amber-300 transition shrink-0"
-              />
-            </a>
-
-            <div className="grid grid-cols-3 gap-1.5 w-full px-1 text-center">
-              <div className="p-1.5 rounded-xl bg-neutral-900/80 border border-neutral-800">
-                <div className="flex items-center justify-center gap-1 text-amber-400 font-black text-sm">
-                  <BookOpen size={12} />
-                  <span>{githubStats.publicRepos ?? "—"}</span>
-                </div>
-                <span className="text-[9px] text-neutral-400">Repos</span>
-              </div>
-
-              <div className="p-1.5 rounded-xl bg-neutral-900/80 border border-neutral-800">
-                <div className="flex items-center justify-center gap-1 text-amber-400 font-black text-sm">
-                  <Users size={12} />
-                  <span>{githubStats.followers ?? "—"}</span>
-                </div>
-                <span className="text-[9px] text-neutral-400">Followers</span>
-              </div>
-
-              <div className="p-1.5 rounded-xl bg-neutral-900/80 border border-neutral-800">
-                <div className="flex items-center justify-center gap-1 text-emerald-400 font-black text-sm">
-                  <GitCommit size={12} />
-                  <span>{githubStats.contributions ?? "—"}</span>
-                </div>
-                <span className="text-[9px] text-neutral-400">
-                  {String(new Date().getFullYear())} Contrib.
-                </span>
-              </div>
-            </div>
-          </>
-        )}
       </div>
     </aside>
   );

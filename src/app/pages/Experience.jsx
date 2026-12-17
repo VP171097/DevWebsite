@@ -78,7 +78,6 @@ const Experience = () => {
 
   return (
     <section
-      id="experience"
       className="text-white scroll-mt-24"
       aria-labelledby="experience-heading"
     >

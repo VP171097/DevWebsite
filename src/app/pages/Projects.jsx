@@ -362,16 +362,31 @@ const ProjectCard = ({ project, onOpenModal }) => {
           <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
         </span>
 
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onOpenModal(project, gitStats);
-          }}
-          className="p-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-gray-400 hover:text-white border border-neutral-800 transition"
-          aria-label="Expand project details"
-        >
-          <Maximize2 size={14} />
-        </button>
+        <div className="flex items-center gap-2">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="btn-brand inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold"
+            >
+              <ExternalLink size={12} />
+              <span>Live Demo</span>
+            </a>
+          )}
+
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenModal(project, gitStats);
+            }}
+            className="p-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-gray-400 hover:text-white border border-neutral-800 transition"
+            aria-label="Expand project details"
+          >
+            <Maximize2 size={14} />
+          </button>
+        </div>
       </div>
     </div>
   );

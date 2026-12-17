@@ -1,13 +1,26 @@
 "use client";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useInView } from "motion/react";
+import { useInView } from "motion/react";
 import { Github, Flame, GitCommitHorizontal, CalendarDays } from "lucide-react";
 import { fetchGitHubContributionCalendar, fetchGitHubUser } from "@/lib/github";
 import { Reveal } from "@/components/ui/Reveal";
 
 const GITHUB_USER = "VP171097";
 const PROFILE_URL = `https://github.com/${GITHUB_USER}`;
-const LEVEL_ALPHA = [0, 0.28, 0.5, 0.74, 1];
+// Multi-hue ramp: empty -> indigo -> violet -> magenta -> pink
+const LEVEL_COLORS = [
+  "rgba(148, 163, 184, 0.14)",
+  "#4c43cd",
+  "#7c5cf6",
+  "#b545e0",
+  "#e0529c",
+];
+
+// Snake: head brightest, tail fading. Deliberately off-palette so it reads
+// as a creature crawling over the data rather than part of it.
+const SNAKE_COLORS = ["#f8fafc", "#7dd3fc", "#38bdf8", "#0ea5e9", "#0284c7"];
+const SNAKE_LEN = SNAKE_COLORS.length;
+const SNAKE_STEP_MS = 55;
 
 /** Counts from 0 up to `target` with an ease-out curve, once `active` flips true. */
 function useCountUp(target, active, duration = 1600) {
@@ -121,6 +134,62 @@ const GithubContributions = () => {
   );
   const animatedActive = useCountUp(activeDays, inView && state === "ready", 1400);
 
+  // ---- Snake: crawls the grid in a serpentine and eats filled cells ----
+  const path = useMemo(() => {
+    if (!weeks.length) return [];
+    const p = [];
+    for (let row = 0; row < 7; row++) {
+      const cols = [...weeks.keys()];
+      if (row % 2 === 1) cols.reverse();
+      for (const col of cols) p.push(`${col}-${row}`);
+    }
+    return p;
+  }, [weeks]);
+
+  const [head, setHead] = useState(0);
+  const [eatenCells, setEatenCells] = useState(() => new Set());
+
+  useEffect(() => {
+    if (!path.length || !inView || state !== "ready") return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const id = setInterval(() => {
+      setHead((h) => {
+        const next = h + 1;
+        if (next >= path.length + SNAKE_LEN) {
+          setEatenCells(new Set()); // regrow and loop
+          return 0;
+        }
+        const key = path[next];
+        if (key) {
+          setEatenCells((prev) => {
+            const copy = new Set(prev);
+            copy.add(key);
+            return copy;
+          });
+        }
+        return next;
+      });
+    }, SNAKE_STEP_MS);
+
+    return () => clearInterval(id);
+  }, [path, inView, state]);
+
+  // key -> segment index (0 = head), for colouring
+  const snakeIndex = useMemo(() => {
+    const m = new Map();
+    for (let i = 0; i < SNAKE_LEN; i++) {
+      const key = path[head - i];
+      if (key && !m.has(key)) m.set(key, i);
+    }
+    return m;
+  }, [head, path]);
+
   // Nothing fabricated: if GitHub is unreachable the section stays out of the page.
   if (state === "unavailable") return null;
 
@@ -184,64 +253,70 @@ const GithubContributions = () => {
               ))}
             </div>
 
-            {/* Heatmap */}
-            <div className="overflow-x-auto pb-1">
-              <div className="min-w-[640px]">
-                {/* Month ruler */}
-                <div className="relative h-4 mb-1 ml-[22px]">
-                  {monthLabels.map(({ index, label }) => (
+            {/* Heatmap — fills the full width, with a snake crawling it */}
+            <div className="w-full">
+              {/* Month ruler, aligned to the same column grid */}
+              <div
+                className="grid gap-[3px] mb-1.5 pl-[26px]"
+                style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
+              >
+                {weeks.map((_, i) => {
+                  const label = monthLabels.find((m) => m.index === i);
+                  return (
                     <span
-                      key={`${label}-${index}`}
-                      className="absolute text-[10px] text-neutral-500 dark:text-neutral-400 font-medium"
-                      style={{ left: `${index * 11}px` }}
+                      key={i}
+                      className="text-[10px] text-neutral-500 dark:text-neutral-400 font-medium whitespace-nowrap"
+                      style={{ gridColumn: `${i + 1} / span 4` }}
                     >
-                      {label}
+                      {label ? label.label : ""}
+                    </span>
+                  );
+                })}
+              </div>
+
+              <div className="flex gap-[3px] w-full">
+                {/* Weekday gutter */}
+                <div className="flex flex-col gap-[3px] shrink-0 w-[23px] justify-between">
+                  {["", "Mon", "", "Wed", "", "Fri", ""].map((d, i) => (
+                    <span
+                      key={i}
+                      className="flex-1 text-[9px] leading-none flex items-center text-neutral-500 dark:text-neutral-400"
+                    >
+                      {d}
                     </span>
                   ))}
                 </div>
 
-                <div className="flex gap-[3px]">
-                  {/* Weekday gutter */}
-                  <div className="flex flex-col gap-[3px] mr-1 w-[18px]">
-                    {["", "Mon", "", "Wed", "", "Fri", ""].map((d, i) => (
-                      <span
-                        key={i}
-                        className="h-[8px] text-[8px] leading-[8px] text-neutral-500 dark:text-neutral-400"
-                      >
-                        {d}
-                      </span>
-                    ))}
-                  </div>
-
+                {/* Cell grid */}
+                <div
+                  className="grid gap-[3px] flex-1 min-w-0"
+                  style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
+                >
                   {weeks.map((week, col) => (
-                    <div key={col} className="flex flex-col gap-[3px]">
+                    <div key={col} className="grid grid-rows-7 gap-[3px]">
                       {week.map((day, row) => {
-                        if (!day) {
-                          return <span key={row} className="w-[8px] h-[8px]" />;
-                        }
-                        const level = Math.min(day.level ?? 0, 4);
-                        const alpha = LEVEL_ALPHA[level];
+                        if (!day) return <span key={row} className="aspect-square" />;
+
+                        const key = `${col}-${row}`;
+                        const snakeAt = snakeIndex.get(key);
+                        const eaten = eatenCells.has(key);
+                        const level = eaten ? 0 : Math.min(day.level ?? 0, 4);
+
                         return (
-                          <motion.span
+                          <span
                             key={day.date}
                             title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}
-                            className="w-[8px] h-[8px] rounded-[2px] border border-neutral-200/70 dark:border-neutral-800"
+                            className="gh-cell aspect-square rounded-[2px]"
                             style={{
                               backgroundColor:
-                                alpha === 0
-                                  ? "rgba(var(--accent-rgb), 0.07)"
-                                  : `rgba(var(--accent-rgb), ${alpha})`,
-                            }}
-                            initial={{ opacity: 0, scale: 0.3 }}
-                            animate={
-                              inView
-                                ? { opacity: 1, scale: 1 }
-                                : { opacity: 0, scale: 0.3 }
-                            }
-                            transition={{
-                              duration: 0.32,
-                              delay: col * 0.012 + row * 0.015,
-                              ease: [0.22, 1, 0.36, 1],
+                                snakeAt !== undefined
+                                  ? SNAKE_COLORS[snakeAt]
+                                  : LEVEL_COLORS[level],
+                              boxShadow:
+                                snakeAt !== undefined
+                                  ? `0 0 7px ${SNAKE_COLORS[snakeAt]}`
+                                  : "none",
+                              animationDelay: `${col * 0.011 + row * 0.014}s`,
                             }}
                           />
                         );
@@ -249,24 +324,19 @@ const GithubContributions = () => {
                     </div>
                   ))}
                 </div>
+              </div>
 
-                {/* Legend */}
-                <div className="flex items-center justify-end gap-1.5 mt-3 text-[10px] text-neutral-500 dark:text-neutral-400">
-                  <span>Less</span>
-                  {LEVEL_ALPHA.map((alpha, i) => (
-                    <span
-                      key={i}
-                      className="w-[8px] h-[8px] rounded-[2px] border border-neutral-200/70 dark:border-neutral-800"
-                      style={{
-                        backgroundColor:
-                          alpha === 0
-                            ? "rgba(var(--accent-rgb), 0.07)"
-                            : `rgba(var(--accent-rgb), ${alpha})`,
-                      }}
-                    />
-                  ))}
-                  <span>More</span>
-                </div>
+              {/* Legend */}
+              <div className="flex items-center justify-end gap-1.5 mt-3 text-[10px] text-neutral-500 dark:text-neutral-400">
+                <span>Less</span>
+                {LEVEL_COLORS.map((c, i) => (
+                  <span
+                    key={i}
+                    className="w-[9px] h-[9px] rounded-[2px]"
+                    style={{ backgroundColor: c }}
+                  />
+                ))}
+                <span>More</span>
               </div>
             </div>
 

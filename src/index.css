@@ -780,3 +780,128 @@ html.theme-light .skill-chip {
   color: #334155;
 }
 html.theme-light .skill-chip:hover { color: #0f172a; }
+
+/* =====================================================================
+   Brand accent: violet -> magenta -> pink, replacing the amber accent.
+   Text that used to be amber becomes the brand gradient (headings) or a
+   solid brand tint (small text and anything containing an icon, since a
+   gradient needs transparent text and would erase an inline SVG).
+   ===================================================================== */
+
+:root,
+html.theme-slate,
+html.theme-light {
+  --accent: #a855f7;
+  --accent-strong: #c026d3;
+  --accent-rgb: 168, 85, 247;
+  --primary: #a855f7;
+  --ring: #a855f7;
+  --brand-grad: linear-gradient(90deg, #7c5cf6 0%, #a855f7 45%, #e0529c 100%);
+}
+
+/* Gradient text utility */
+.grad-text,
+.eyebrow,
+.section-title {
+  background: var(--brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Section titles stay gradient in every theme */
+html.theme-light .section-title,
+html.theme-light .eyebrow {
+  background: var(--brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Solid brand tints replace amber text utilities (icon-safe) */
+.text-amber-200, .text-amber-300, .text-amber-400,
+.text-amber-500, .text-amber-600, .text-amber-700,
+.dark\:text-amber-200:where(.dark, .dark *),
+.dark\:text-amber-300:where(.dark, .dark *),
+.dark\:text-amber-400:where(.dark, .dark *) {
+  color: #c084fc !important;
+}
+
+html.theme-light .text-amber-200, html.theme-light .text-amber-300,
+html.theme-light .text-amber-400, html.theme-light .text-amber-500,
+html.theme-light .text-amber-600, html.theme-light .text-amber-700 {
+  color: #7e22ce !important;
+}
+
+/* Amber surfaces, borders and shadows follow the brand hue */
+.bg-amber-400, .bg-amber-500 { background-color: #a855f7 !important; }
+.border-amber-400, .border-amber-500 { border-color: #a855f7 !important; }
+
+/* Hero role line gradient */
+.hero-role-text {
+  background: var(--brand-grad) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Keep the typewriter caret on-brand */
+.typewriter-caret { background: #a855f7; }
+
+/* Brand button: gradient fill, white label (Live Demo) */
+.btn-brand {
+  background: var(--brand-grad);
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 10px rgba(168, 85, 247, 0.28);
+  transition: transform 180ms var(--ease-cinematic),
+              box-shadow 180ms var(--ease-cinematic),
+              filter 180ms var(--ease-cinematic);
+}
+
+.btn-brand:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.42);
+  transform: translateY(-1px);
+}
+
+.btn-brand svg { color: #ffffff; }
+
+html.theme-light .btn-brand {
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 10px rgba(168, 85, 247, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-brand:hover { transform: none; }
+}
+
+/* Light theme needs a deeper brand gradient: the pink end is too weak
+   on white. Dark/slate keep the brighter ramp. */
+html.theme-light {
+  --brand-grad: linear-gradient(90deg, #6d28d9 0%, #9333ea 45%, #be185d 100%);
+}
+
+/* Secondary text that must stay legible per theme */
+html.theme-light .section-sub,
+html.theme-light .skill-chip { color: #334155; }
+
+/* GitHub heatmap cells: reveal on mount, then the snake recolours them */
+.gh-cell {
+  opacity: 0;
+  transform: scale(0.35);
+  animation: gh-cell-in 0.36s var(--ease-cinematic) forwards;
+  transition: background-color 140ms linear, box-shadow 140ms linear;
+}
+
+@keyframes gh-cell-in {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-cell { opacity: 1; transform: none; animation: none; }
+}
