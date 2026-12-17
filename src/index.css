@@ -677,3 +677,106 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .typewriter-caret { animation: none; opacity: 1; }
 }
+
+/* ===== Shared section + card system ===== */
+
+/* Section headings inherit their container's colour by default (sections
+   sit inside .glass, which is light-on-dark), and flip in light theme. */
+.section-title { color: #ffffff; }
+.section-sub { color: rgb(163 163 163); }
+
+html.theme-light .section-title { color: #0f172a; }
+html.theme-light .section-sub { color: #475569; }
+
+/* One card shell for every repeated item across the page. */
+.card-surface {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1rem;
+  transition: border-color 220ms var(--ease-cinematic),
+              transform 220ms var(--ease-cinematic),
+              background-color 220ms var(--ease-cinematic);
+}
+
+.card-surface:hover {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--accent-rgb), 0.05);
+  transform: translateY(-2px);
+}
+
+html.theme-light .card-surface {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+html.theme-light .card-surface:hover {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.09);
+}
+
+/* Filter pills (projects, skills) */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgb(212 212 212);
+  transition: all 200ms var(--ease-cinematic);
+}
+
+.pill:hover {
+  border-color: rgba(var(--accent-rgb), 0.5);
+  color: #fff;
+}
+
+.pill[data-active="true"] {
+  background: rgba(var(--accent-rgb), 0.16);
+  border-color: rgba(var(--accent-rgb), 0.6);
+  color: var(--accent-strong);
+}
+
+html.theme-light .pill {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+html.theme-light .pill:hover { color: #0f172a; }
+
+html.theme-light .pill[data-active="true"] {
+  background: rgba(var(--accent-rgb), 0.12);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  color: #b45309;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-surface, .card-surface:hover { transform: none; }
+}
+
+/* Skill chips (My Expertise) */
+.skill-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: rgb(229 229 229);
+  transition: border-color 180ms var(--ease-cinematic),
+              color 180ms var(--ease-cinematic);
+}
+.skill-chip:hover {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  color: #ffffff;
+}
+html.theme-light .skill-chip {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #334155;
+}
+html.theme-light .skill-chip:hover { color: #0f172a; }

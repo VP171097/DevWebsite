@@ -92,11 +92,11 @@ const App = () => {
 
       <LandingPage />
 
-      <section className="flex mt-8 flex-col md:flex-row xl:container w-full justify-center xl:gap-24 z-10">
-        <div>
+      <section className="flex mt-8 flex-col md:flex-row w-full max-w-[1700px] mx-auto px-4 sm:px-6 xl:px-10 items-start xl:gap-10 z-10">
+        <div className="w-full md:w-80 shrink-0 md:sticky md:top-[90px]">
           <Sidebar />
         </div>
-        <div>
+        <div className="flex-1 min-w-0 w-full">
           <HeroSection />
         </div>
       </section>

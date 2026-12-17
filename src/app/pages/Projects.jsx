@@ -448,11 +448,9 @@ const Projects = () => {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-lg text-xs md:text-sm font-medium transition-all duration-200 cursor-pointer ${
-                    isSelected
-                      ? "bg-amber-500 text-slate-950 font-semibold shadow-lg shadow-amber-500/20"
-                      : "bg-white/[0.04] text-neutral-300 border border-white/10 hover:border-amber-400/40 hover:text-white"
-                  }`}
+                  data-active={isSelected}
+                  aria-pressed={isSelected}
+                  className="pill"
                 >
                   {cat}
                 </button>
@@ -462,7 +460,7 @@ const Projects = () => {
         )}
 
         {/* Projects Grid */}
-        <RevealGroup className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-6">
+        <RevealGroup className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-3.5 sm:gap-6">
           {filteredProjects.map((project, idx) => (
             <RevealItem
               key={project.id}
