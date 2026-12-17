@@ -193,6 +193,105 @@
       "liveUrl": "https://vp171097.github.io/ExpenseDashboard/"
     },
     {
+      "id": 6,
+      "title": "Modern Interactive Portfolio Platform",
+      "category": "Full Stack / Tools",
+      "featured": false,
+      "summary": "Personal branding and engineering portfolio web application built with responsive glassmorphism UI, particle background, dynamic JSON architecture, and automated CI/CD.",
+      "description": "Modern developer portfolio built with React 19, Tailwind CSS, custom particles, dynamic JSON configurations, and automated Web3Forms integration.",
+      "architecture": "React 19 + Vite ➔ GitHub Pages Static Hosting ➔ GitHub Actions Automated CI/CD",
+      "metrics": [
+        "100/100 Lighthouse Performance",
+        "100% Config-Driven Content",
+        "Automated GitHub Pages CI/CD"
+      ],
+      "highlights": [
+        "Dynamic JSON-driven content architecture for instant maintenance without code rebuilds",
+        "Custom glassmorphism UI with MagicCard gradients, Particle canvas, and responsive layouts",
+        "Automated CI/CD deployment pipeline via GitHub Actions to GitHub Pages"
+      ],
+      "techStack": [
+        "React 19",
+        "Vite",
+        "TailwindCSS",
+        "Web3Forms",
+        "GitHub Actions"
+      ],
+      "image": "assets/projects/portfolio-web-home.png",
+      "githubRepo": "VP171097/DevWebsite",
+      "githubUrl": "https://github.com/VP171097/DevWebsite",
+      "liveUrl": "https://vp171097.github.io/DevWebsite/"
+    },
+    {
+      "id": 8,
+      "title": "Weighin — Family Weight-Loss Tracker",
+      "category": "Full Stack / Tools",
+      "featured": false,
+      "summary": "Installable weekly weight-loss tracker for families: each person signs in with their own mobile number and PIN, tracks weight against a plan matched to their pace, and follows step, meal and workout targets built for Indian kitchens.",
+      "description": "Every profile has its own phone-and-PIN login, and an account only ever sees its own profiles, so family members can share one app without sharing their data. Plans come in gentle, standard and stricter paces, each crossed with Both / Veg / Non-veg meals and Gym / No-gym workouts, and calorie, protein and water targets are derived per person from sex, height and birth year. The home screen plots a route of four-week checkpoints with ahead/behind-plan status and a projected goal date. Progress photos stay on the device, and weigh-in and step reminders export to the phone calendar as .ics.",
+      "architecture": "React + TypeScript PWA ➔ per-profile phone + 6-digit PIN auth guarded by a family code ➔ pace-based plan engine (weight, steps, calories, protein, water) ➔ on-device progress photos and smoothed trend insights ➔ installable offline-capable app with .ics calendar reminders",
+      "metrics": [
+        "Separate phone + PIN login per profile",
+        "3 paces x Veg / Non-veg / Both meal plans",
+        "3 paces x Gym / No-gym workout plans",
+        "15 progress badges, English and Hindi"
+      ],
+      "highlights": [
+        "Private by design: an account sees only its own profiles",
+        "Import an existing profile using that person's own phone and PIN",
+        "Quick-log button for weight, steps, water and sleep on every page",
+        "Coach card with personal hints when weight stalls for 2+ weeks",
+        "Shareable weekly summary image and before/now compare slider"
+      ],
+      "techStack": [
+        "React",
+        "TypeScript",
+        "PWA",
+        "Service Worker",
+        "IndexedDB",
+        "Chart rendering",
+        "i18n (EN/HI)"
+      ],
+      "image": "assets/projects/weighin-home.png",
+      "githubRepo": "VP171097/weighin",
+      "githubUrl": "https://github.com/VP171097/weighin",
+      "liveUrl": "https://vp171097.github.io/weighin/"
+    },
+    {
+      "id": 9,
+      "title": "TaskFlow — AI To-Do & Timetable Planner",
+      "category": "Full Stack / Tools",
+      "featured": false,
+      "summary": "To-do list and weekly timetable in one app, with a Gemini assistant that reads a photo or PDF of a messy list and turns it into structured tasks you approve one by one.",
+      "description": "Sign in with Google or email and password; everything syncs per user in realtime and keeps working offline. Picking a profile — working professional, college, school teen, kid, parent, freelancer or custom — seeds categories, day hours and an optional starter weekly timetable. The timetable supports click-to-add, recurring or one-off events, overlap layout, a live now-line and a mobile day view, and the whole week exports to PDF. The AI side is deliberately constrained: the model gets today's date, a 21-day calendar and your category list, must answer in a strict JSON schema at low temperature, and everything it returns is re-validated in code for dates, times, enums, ids, overlaps and duplicates before you approve it.",
+      "architecture": "React + Vite ➔ Firebase Authentication (Google and email/password) ➔ Cloud Firestore realtime sync with offline cache ➔ Gemini via Firebase AI Logic under a strict JSON schema ➔ code-side re-validation and accept/skip review ➔ GitHub Actions deploy to Pages",
+      "metrics": [
+        "Realtime per-user sync, offline capable",
+        "7 starter profiles seed categories and hours",
+        "Model output re-validated in code before saving",
+        "Weekly grid, daily agenda and task list to PDF"
+      ],
+      "highlights": [
+        "Import and build: type, paste, or upload a photo or PDF of a messy list",
+        "Every AI suggestion is accepted or skipped one by one, never auto-applied",
+        "Plan my day, plus breaking a single task into steps",
+        "Runs entirely on free tiers (Firebase Spark, Gemini Developer API)"
+      ],
+      "techStack": [
+        "React",
+        "Vite",
+        "JavaScript",
+        "Firebase Auth",
+        "Cloud Firestore",
+        "Google Gemini",
+        "GitHub Actions"
+      ],
+      "image": "assets/projects/taskflow-home.png",
+      "githubRepo": "VP171097/taskflow",
+      "githubUrl": "https://github.com/VP171097/taskflow",
+      "liveUrl": ""
+    },
+    {
       "id": 4,
       "title": "GitHub Developer Suite & Privacy Manager",
       "category": "Full Stack / Tools",
@@ -222,36 +321,6 @@
       "githubRepo": "VP171097/github-repo-privacy-tool",
       "githubUrl": "https://github.com/VP171097/github-repo-privacy-tool",
       "liveUrl": ""
-    },
-    {
-      "id": 6,
-      "title": "Modern Interactive Portfolio Platform",
-      "category": "Full Stack / Tools",
-      "featured": false,
-      "summary": "Personal branding and engineering portfolio web application built with responsive glassmorphism UI, particle background, dynamic JSON architecture, and automated CI/CD.",
-      "description": "Modern developer portfolio built with React 19, Tailwind CSS, custom particles, dynamic JSON configurations, and automated Web3Forms integration.",
-      "architecture": "React 19 + Vite ➔ GitHub Pages Static Hosting ➔ GitHub Actions Automated CI/CD",
-      "metrics": [
-        "100/100 Lighthouse Performance",
-        "100% Config-Driven Content",
-        "Automated GitHub Pages CI/CD"
-      ],
-      "highlights": [
-        "Dynamic JSON-driven content architecture for instant maintenance without code rebuilds",
-        "Custom glassmorphism UI with MagicCard gradients, Particle canvas, and responsive layouts",
-        "Automated CI/CD deployment pipeline via GitHub Actions to GitHub Pages"
-      ],
-      "techStack": [
-        "React 19",
-        "Vite",
-        "TailwindCSS",
-        "Web3Forms",
-        "GitHub Actions"
-      ],
-      "image": "assets/projects/portfolio-web-home.png",
-      "githubRepo": "VP171097/DevWebsite",
-      "githubUrl": "https://github.com/VP171097/DevWebsite",
-      "liveUrl": "https://vp171097.github.io/DevWebsite/"
     }
   ]
 }

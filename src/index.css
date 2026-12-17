@@ -905,3 +905,7 @@ html.theme-light .skill-chip { color: #334155; }
 @media (prefers-reduced-motion: reduce) {
   .gh-cell { opacity: 1; transform: none; animation: none; }
 }
+
+/* Empty contribution cell, per theme */
+:root, html.theme-slate { --gh-empty: rgba(148, 163, 184, 0.13); }
+html.theme-light { --gh-empty: #e9ecf1; }

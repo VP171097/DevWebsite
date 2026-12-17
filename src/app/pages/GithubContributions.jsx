@@ -7,18 +7,19 @@ import { Reveal } from "@/components/ui/Reveal";
 
 const GITHUB_USER = "VP171097";
 const PROFILE_URL = `https://github.com/${GITHUB_USER}`;
-// Multi-hue ramp: empty -> indigo -> violet -> magenta -> pink
+// Purple ramp for the cells; empty follows the theme.
 const LEVEL_COLORS = [
-  "rgba(148, 163, 184, 0.14)",
-  "#4c43cd",
-  "#7c5cf6",
-  "#b545e0",
-  "#e0529c",
+  "var(--gh-empty)",
+  "#d8b4fe",
+  "#b57bf3",
+  "#9333ea",
+  "#6b21a8",
 ];
 
-// Snake: head brightest, tail fading. Deliberately off-palette so it reads
-// as a creature crawling over the data rather than part of it.
-const SNAKE_COLORS = ["#f8fafc", "#7dd3fc", "#38bdf8", "#0ea5e9", "#0284c7"];
+// The snake is deliberately green so it never blends into the purple grid.
+// Head first, then a tapering tail.
+const SNAKE_COLORS = ["#34d399", "#2bbd8f", "#22a97f", "#179c70"];
+const SNAKE_SCALE = [1, 0.78, 0.58, 0.42];
 const SNAKE_LEN = SNAKE_COLORS.length;
 const SNAKE_STEP_MS = 55;
 
@@ -183,6 +184,11 @@ const GithubContributions = () => {
     return () => clearInterval(id);
   }, [path, inView, state]);
 
+  const eatenPct = useMemo(() => {
+    if (!path.length) return 0;
+    return Math.min(100, Math.round((head / path.length) * 100));
+  }, [head, path]);
+
   // key -> segment index (0 = head), for colouring
   const snakeIndex = useMemo(() => {
     const m = new Map();
@@ -258,23 +264,23 @@ const GithubContributions = () => {
 
             {/* Heatmap — fills the full width, with a snake crawling it */}
             <div className="w-full overflow-x-auto pb-1">
-              {/* Month ruler, aligned to the same column grid */}
+              {/* Month ruler: one row, each label pinned to its own column */}
               <div
-                className="grid gap-[3px] mb-1.5 pl-[26px]"
-                style={{ gridTemplateColumns: `repeat(${weeks.length}, ${CELL_PX}px)` }}
+                className="grid mb-1.5 ml-[26px] h-4"
+                style={{
+                  gridTemplateColumns: `repeat(${weeks.length}, ${CELL_PX}px)`,
+                  columnGap: "3px",
+                }}
               >
-                {weeks.map((_, i) => {
-                  const label = monthLabels.find((m) => m.index === i);
-                  return (
-                    <span
-                      key={i}
-                      className="text-[10px] text-neutral-500 dark:text-neutral-400 font-medium whitespace-nowrap"
-                      style={{ gridColumn: `${i + 1} / span 4` }}
-                    >
-                      {label ? label.label : ""}
-                    </span>
-                  );
-                })}
+                {monthLabels.map(({ index, label }) => (
+                  <span
+                    key={`${label}-${index}`}
+                    className="text-[10px] text-neutral-500 dark:text-neutral-400 font-medium whitespace-nowrap"
+                    style={{ gridRow: 1, gridColumnStart: index + 1 }}
+                  >
+                    {label}
+                  </span>
+                ))}
               </div>
 
               <div className="flex gap-[3px]">
@@ -320,8 +326,13 @@ const GithubContributions = () => {
                                   : LEVEL_COLORS[level],
                               boxShadow:
                                 snakeAt !== undefined
-                                  ? `0 0 7px ${SNAKE_COLORS[snakeAt]}`
+                                  ? `0 0 8px ${SNAKE_COLORS[snakeAt]}`
                                   : "none",
+                              // head full size, tail tapering away behind it
+                              transform:
+                                snakeAt !== undefined
+                                  ? `scale(${SNAKE_SCALE[snakeAt]})`
+                                  : undefined,
                               animationDelay: `${col * 0.011 + row * 0.014}s`,
                             }}
                           />
@@ -330,6 +341,17 @@ const GithubContributions = () => {
                     </div>
                   ))}
                 </div>
+              </div>
+
+              {/* Snake progress: how much of the year it has eaten */}
+              <div className="mt-3 h-1.5 w-full rounded-full overflow-hidden bg-[var(--gh-empty)]">
+                <div
+                  className="h-full rounded-full transition-[width] duration-200 ease-linear"
+                  style={{
+                    width: `${eatenPct}%`,
+                    background: "linear-gradient(90deg, #34d399, #2bbd8f)",
+                  }}
+                />
               </div>
 
               {/* Legend */}
