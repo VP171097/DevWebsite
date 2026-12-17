@@ -1,5 +1,4 @@
 import React from "react";
-import About from "../pages/about";
 import SkillsSection from "../pages/skills";
 import Projects from "../pages/Projects";
 import Experience from "../pages/Experience";
@@ -11,18 +10,9 @@ import Testimonials from "../pages/Testimonials";
 const HeroSection = () => {
   return (
     <div className="rounded-2xl relative flex justify-between h-full w-full flex-col pb-8 space-y-8">
-      {/* 1. About & Executive Metrics */}
-      <div id="about" className="xl:px-4 scroll-mt-24">
-        <About />
-      </div>
-
       {/* 2. Career Experience Timeline */}
       <div id="experience" className="xl:px-4 scroll-mt-24">
         <Experience />
-      </div>
-
-      {/* 3. How I Build Data — reference architecture */}
-      <div className="xl:px-4">
       </div>
 
       {/* 4. Education Background */}

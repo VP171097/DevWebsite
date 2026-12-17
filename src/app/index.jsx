@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Sidebar from "./heroSection/sidebar";
+import About from "./pages/about";
 import HeroSection from "./heroSection/heroSection";
 import { Particles } from "@/components/magicui/particles";
 import LandingPage from "./landing/landingPage";
@@ -92,13 +93,18 @@ const App = () => {
 
       <LandingPage />
 
+      {/* Profile card sits beside About; every section below spans full width */}
       <section className="flex mt-8 flex-col md:flex-row w-full max-w-[1700px] mx-auto px-4 sm:px-6 xl:px-10 items-start xl:gap-10 z-10">
-        <div className="w-full md:w-80 shrink-0 md:sticky md:top-[90px]">
+        <div className="w-full md:w-80 shrink-0">
           <Sidebar />
         </div>
-        <div className="flex-1 min-w-0 w-full">
-          <HeroSection />
+        <div id="about" className="flex-1 min-w-0 w-full scroll-mt-24">
+          <About />
         </div>
+      </section>
+
+      <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 xl:px-10 z-10">
+        <HeroSection />
       </section>
 
         <section id="contact" className="flex justify-between flex-col mb-5 scroll-mt-24">
