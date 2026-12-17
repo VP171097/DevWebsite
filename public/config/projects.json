@@ -37,7 +37,7 @@
         "Change Data Feed",
         "Python"
       ],
-      "image": "assets/projects/voice-analytics.svg",
+      "image": "assets/projects/call-intelligence-arch.png",
       "githubRepo": "VP171097/contact-lens-voice-analytics-pipeline",
       "githubUrl": "https://github.com/VP171097/contact-lens-voice-analytics-pipeline",
       "liveUrl": ""
@@ -77,7 +77,7 @@
         "pytest",
         "Azure SQL"
       ],
-      "image": "assets/projects/ecommerce-lakehouse.svg",
+      "image": "assets/projects/ecommerce-lakehouse-arch.png",
       "githubRepo": "VP171097/databricks-ecommerce-lakehouse",
       "githubUrl": "https://github.com/VP171097/databricks-ecommerce-lakehouse",
       "liveUrl": ""
