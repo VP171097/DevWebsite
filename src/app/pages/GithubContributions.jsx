@@ -72,7 +72,11 @@ function longestStreak(days) {
 const GithubContributions = () => {
   const [calendar, setCalendar] = useState(null);
   const [user, setUser] = useState(null);
-  const [state, setState] = useState("loading"); // loading | ready | unavailable
+  // loading   -> still fetching
+  // ready     -> contribution calendar available, full section
+  // partial   -> calendar unavailable, but the profile API answered
+  // unavailable -> nothing to show, section stays out of the page
+  const [state, setState] = useState("loading");
 
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.2 });
@@ -87,7 +91,10 @@ const GithubContributions = () => {
       if (cancelled) return;
       setCalendar(cal);
       setUser(usr);
-      setState(cal ? "ready" : "unavailable");
+      // The contributions API is a third party and can rate-limit or go
+      // down. When it does, keep whatever the GitHub profile API gave us
+      // rather than dropping the whole section.
+      setState(cal ? "ready" : usr ? "partial" : "unavailable");
     })();
     return () => {
       cancelled = true;
@@ -235,6 +242,22 @@ const GithubContributions = () => {
           <div className="h-[150px] flex items-center justify-center text-sm text-neutral-500 dark:text-neutral-400">
             Loading GitHub activity…
           </div>
+        ) : state === "partial" ? (
+          /* Contributions API unreachable: show the profile figures we do
+             have and say the graph is missing, rather than invent numbers. */
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 py-2">
+            The contribution graph is unavailable right now. See the full
+            activity on{" "}
+            <a
+              href={PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="grad-text font-semibold underline underline-offset-2"
+            >
+              GitHub
+            </a>
+            .
+          </p>
         ) : (
           <>
             {/* Animated counters */}
