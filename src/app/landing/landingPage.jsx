@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Link as ScrollLink } from "react-scroll";
 import DataPipelineFlow from "@/components/ui/DataPipelineFlow";
 import { Ripple } from "@/components/magicui/ripple";
@@ -8,6 +8,7 @@ import { Particles } from "@/components/magicui/particles";
 import { Scrollui } from "@/components/ui/scrollui";
 import { ShimmerButton } from "@/components/magicui/shimmer-button";
 import SocialLinks from "@/components/layouts/socialLink";
+import RotatingTypewriter from "@/components/ui/RotatingTypewriter";
 import { useConfig } from "@/context/ConfigContext";
 import { resumeFileName } from "@/lib/resume";
 import { Download, Sparkles, BookOpen, Terminal, Database } from "lucide-react";
@@ -22,15 +23,6 @@ const LandingPage = () => {
     "Real-Time Streaming Engineer",
     "Cloud ETL & Pipeline Automation Expert"
   ];
-
-  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-    }, 3200);
-    return () => clearInterval(interval);
-  }, [roles.length]);
 
   if (loading || !landingConfig) {
     return (
@@ -69,7 +61,7 @@ const LandingPage = () => {
         <div className="h-10 sm:h-12 flex items-center justify-center mt-3 mb-2">
           <div className="hero-role-text inline-flex items-center gap-2 text-lg sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-gray-900 via-amber-600 to-amber-700 dark:from-gray-200 dark:via-amber-200 dark:to-amber-400 bg-clip-text text-transparent transition-all duration-500">
             <Terminal size={22} className="text-amber-500 dark:text-amber-400 inline shrink-0" />
-            <span>{roles[currentRoleIndex]}</span>
+            <RotatingTypewriter words={roles} />
           </div>
         </div>
 

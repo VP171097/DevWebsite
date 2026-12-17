@@ -113,3 +113,44 @@ export async function fetchGitHubContributions(username = "VP171097", year = new
     return null;
   }
 }
+
+const calendarCache = new Map();
+
+/**
+ * Fetch a GitHub user's full contribution calendar for a calendar year:
+ * the yearly total plus one entry per day ({ date, count, level }).
+ * Returns null on any failure so callers can hide the widget rather than
+ * render invented numbers.
+ */
+export async function fetchGitHubContributionCalendar(
+  username = "VP171097",
+  year = new Date().getFullYear()
+) {
+  const cacheKey = `${username}:${year}`;
+  if (calendarCache.has(cacheKey)) {
+    return calendarCache.get(cacheKey);
+  }
+
+  try {
+    const res = await fetch(
+      `https://github-contributions-api.jogruber.de/v4/${username}?y=${year}`
+    );
+    if (!res.ok) return null;
+
+    const data = await res.json();
+    const days = Array.isArray(data?.contributions) ? data.contributions : [];
+    if (days.length === 0) return null;
+
+    const result = {
+      total: data?.total?.[year] ?? days.reduce((sum, d) => sum + (d.count || 0), 0),
+      days,
+      year,
+    };
+
+    calendarCache.set(cacheKey, result);
+    return result;
+  } catch (err) {
+    console.warn(`GitHub contribution calendar failed for ${username}:`, err);
+    return null;
+  }
+}

@@ -4,6 +4,7 @@ import SkillsSection from "../pages/skills";
 import Projects from "../pages/Projects";
 import Experience from "../pages/Experience";
 import Education from "../pages/Education";
+import GithubContributions from "../pages/GithubContributions";
 import Achievements from "../pages/Achievements";
 import Testimonials from "../pages/Testimonials";
 
@@ -40,6 +41,10 @@ const HeroSection = () => {
       </div>
 
       {/* 6. Professional Achievements & Accredited Credentials */}
+      <div id="github" className="xl:px-4 scroll-mt-24">
+        <GithubContributions />
+      </div>
+
       <div id="achievements" className="xl:px-4 scroll-mt-24">
         <Achievements />
       </div>
