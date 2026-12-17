@@ -71,15 +71,27 @@ export const ConfigProvider = ({ children }) => {
   useEffect(() => {
     const loadAll = async () => {
       try {
-        const results = {};
-        for (const file of configFiles) {
-          const key = file.replace(".json", "");
-          results[key] = await fetchConfig(file);
-        }
-        setConfig(results);
-        setLoading(false);
+        // Fetched in parallel: serially, 13 files meant 13 round trips
+        // stacked up before anything could render on a mobile connection.
+        const entries = await Promise.all(
+          configFiles.map(async (file) => {
+            const key = file.replace(".json", "");
+            try {
+              return [key, await fetchConfig(file)];
+            } catch (err) {
+              // One bad file must not take the whole site down.
+              console.error(`Error loading ${file}:`, err);
+              return [key, null];
+            }
+          })
+        );
+        setConfig(Object.fromEntries(entries.filter(([, v]) => v !== null)));
       } catch (err) {
         console.error("Error loading config:", err);
+      } finally {
+        // Always clear the gate. Previously a failed fetch left the
+        // preloader spinning forever.
+        setLoading(false);
       }
     };
     loadAll();

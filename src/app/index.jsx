@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
 import Sidebar from "./heroSection/sidebar";
 import About from "./pages/about";
 import HeroSection from "./heroSection/heroSection";
@@ -12,7 +12,9 @@ import { useConfig } from "@/context/ConfigContext";
 import Header from "@/components/layouts/header";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import CustomCursor from "@/components/ui/CustomCursor";
-import NotesPage from "./pages/NotesPage";
+// Loaded on demand: the notes page pulls a PDF viewer that the
+// home page never needs.
+const NotesPage = lazy(() => import("./pages/NotesPage"));
 import ChatWidget from "@/components/ui/ChatWidget";
 import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
 
@@ -43,7 +45,7 @@ const App = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowDelayFinished(true);
-    }, 600);
+    }, 150);
     return () => clearTimeout(timer);
   }, []);
 
@@ -59,7 +61,11 @@ const App = () => {
 
   // Standalone DE Notes page when opened in new tab
   if (isNotes) {
-    return <NotesPage />;
+    return (
+      <Suspense fallback={<Preloader />}>
+        <NotesPage />
+      </Suspense>
+    );
   }
 
   return (
