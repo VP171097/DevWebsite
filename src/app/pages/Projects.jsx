@@ -15,12 +15,15 @@ import {
   Maximize2,
 } from "lucide-react";
 import { MagicCard } from "@/components/magicui/magic-card";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { useConfig } from "@/context/ConfigContext";
 import { fetchGitHubRepo } from "@/lib/github";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { useIsDesktopPointer } from "@/lib/useReducedMotion";
 
 const MOBILE_VISIBLE_PROJECTS = 3;
+/** Hard cap on how many projects the section ever shows. */
+const MAX_PROJECTS = 10;
 
 const ProjectModal = ({ project, gitStats, onClose }) => {
   if (!project) return null;
@@ -407,10 +410,14 @@ const Projects = () => {
 
   const filteredProjects = useMemo(() => {
     if (!projectsConfig?.projects) return [];
-    if (selectedCategory === "All") return projectsConfig.projects;
-    return projectsConfig.projects.filter(
-      (project) => project.category === selectedCategory
-    );
+    const list =
+      selectedCategory === "All"
+        ? projectsConfig.projects
+        : projectsConfig.projects.filter(
+            (project) => project.category === selectedCategory
+          );
+    // The section shows at most MAX_PROJECTS; the rest live on GitHub.
+    return list.slice(0, MAX_PROJECTS);
   }, [projectsConfig, selectedCategory]);
 
   if (loading || !projectsConfig) {
@@ -436,17 +443,23 @@ const Projects = () => {
         className="rounded-2xl glass xl:p-8 py-6 px-4"
       >
         {/* Section Header */}
-        <Reveal className="px-1">
-          <p className="eyebrow">Selected Work</p>
-          <div className="flex items-center gap-3 mt-3 mb-2">
-            <div className="bg-amber-400 p-2 rounded-md shadow-md shadow-amber-500/20">
-              <FolderGit2 size={20} className="text-slate-950" />
-            </div>
-            <h2 className="text-2xl font-bold">
-              {projectsConfig.title || "Featured Projects & Architectures"}
-            </h2>
-          </div>
-        </Reveal>
+        <SectionHeading
+          eyebrow="Selected Work"
+          icon={FolderGit2}
+          title={projectsConfig.title || "Featured Projects & Architectures"}
+          className="px-1"
+          action={
+            <a
+              href="https://github.com/VP171097?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-brand inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold"
+            >
+              <Github size={14} />
+              <span>Explore more on GitHub</span>
+            </a>
+          }
+        />
 
         {projectsConfig.subtitle && (
           <p className="text-gray-400 text-xs md:text-sm mt-2 mb-6 px-1 leading-relaxed">
@@ -475,7 +488,7 @@ const Projects = () => {
         )}
 
         {/* Projects Grid */}
-        <RevealGroup className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-3.5 sm:gap-6">
+        <RevealGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
           {filteredProjects.map((project, idx) => (
             <RevealItem
               key={project.id}

@@ -83,6 +83,75 @@
       "liveUrl": ""
     },
     {
+      "id": 7,
+      "title": "Rozgaar Khabar — Government Job Portal",
+      "category": "Full Stack / Tools",
+      "featured": false,
+      "summary": "Fast job portal for latest government jobs, results, admit cards, answer keys, admissions, syllabus and yojana updates — rebuilt as a static front end that refreshes itself every 30 minutes.",
+      "description": "A no-build static front end (plain HTML, CSS and JavaScript) backed by a scheduled Python collector. The collector pulls headlines, links and key facts from the source site's WordPress REST API into a data directory at deploy time rather than committing them, so branches never conflict over generated data. The page also re-checks the live API every few minutes in the browser, so new listings appear without a reload. SEO, analytics and ads are driven entirely from a single config file, and every value is optional — leaving one empty switches that feature off. Analytics and heatmaps load only after a visitor accepts cookies.",
+      "architecture": "WordPress REST API ➔ scheduled Python collector (fetch_data.py) ➔ generated JSON data ➔ static HTML/CSS/JS front end ➔ build_seo.py emits a crawlable page per post, sitemap.xml and robots.txt ➔ GitHub Actions rebuild and deploy every 30 minutes",
+      "metrics": [
+        "Data rebuilt and deployed every 30 minutes",
+        "Generated at deploy time, never committed",
+        "A crawlable page per post, plus sitemap and robots",
+        "Analytics and ads consent-gated and optional"
+      ],
+      "highlights": [
+        "No build step: static front end runs as plain HTML, CSS and JavaScript",
+        "Browser re-checks the live API every few minutes so new items show instantly",
+        "SEO, analytics and ad slots all driven from one config file",
+        "Progressive web app with a service worker and installable manifest"
+      ],
+      "techStack": [
+        "Python",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "WordPress REST API",
+        "GitHub Actions",
+        "GitHub Pages",
+        "PWA / Service Worker"
+      ],
+      "image": "assets/projects/rozgaar-khabar-home.png",
+      "githubRepo": "VP171097/sarkari-success",
+      "githubUrl": "https://github.com/VP171097/sarkari-success",
+      "liveUrl": "https://rozgaarkhabar.in"
+    },
+    {
+      "id": 5,
+      "title": "RentSlate: Tenant & Rent Management Platform",
+      "category": "Full Stack / Tools",
+      "featured": true,
+      "summary": "Mobile-first web app for landlords to manage properties, rooms, tenants, monthly rent & electricity billing, payments, ledgers, and PDF receipts — built to be simple enough for non-technical users.",
+      "description": "Production-ready multi-role rental management platform (Owner, Manager, Tenant portal) backed by Supabase Postgres with full Row Level Security. A pure, unit-tested billing engine mirrors server-side Postgres functions so balances, credits, and carry-forwards stay consistent client- and server-side.",
+      "architecture": "React 19 + TypeScript SPA ➔ TanStack Query ➔ Supabase (Postgres + Auth + Storage, RLS) ➔ Postgres Billing Functions & Triggers ➔ Edge Functions (WhatsApp / Email Bills) ➔ GitHub Pages CI/CD",
+      "metrics": [
+        "3 Roles: Owner, Manager & Tenant Portal",
+        "Idempotent Monthly Bill Generation",
+        "Row Level Security on Every Table"
+      ],
+      "highlights": [
+        "Monthly billing engine combining rent, metered electricity, late fees and automatic debt/credit carry-forward",
+        "Dated rent revisions, room transfers and move-out settlements without ever overwriting historical bills",
+        "PDF receipts, UPI QR payments, WhatsApp/email bill delivery, ledgers, reports and CSV export",
+        "Installable PWA with dark mode and large touch targets designed for elderly, non-technical landlords"
+      ],
+      "techStack": [
+        "React 19",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "TailwindCSS",
+        "TanStack Query",
+        "Vitest",
+        "GitHub Actions"
+      ],
+      "image": "assets/projects/rentslate-home.png",
+      "githubRepo": "VP171097/TenantRentManager",
+      "githubUrl": "https://github.com/VP171097/TenantRentManager",
+      "liveUrl": "https://vp171097.github.io/TenantRentManager/"
+    },
+    {
       "id": 3,
       "title": "SpendCop — Personal Budget Dashboard",
       "category": "Full Stack / Tools",
@@ -118,7 +187,7 @@
         "PostgreSQL RLS",
         "Google Gemini"
       ],
-      "image": "assets/projects/spendcop.svg",
+      "image": "assets/projects/spendcop-home.webp",
       "githubRepo": "VP171097/ExpenseDashboard",
       "githubUrl": "https://github.com/VP171097/ExpenseDashboard",
       "liveUrl": "https://vp171097.github.io/ExpenseDashboard/"
@@ -153,40 +222,6 @@
       "githubRepo": "VP171097/github-repo-privacy-tool",
       "githubUrl": "https://github.com/VP171097/github-repo-privacy-tool",
       "liveUrl": ""
-    },
-    {
-      "id": 5,
-      "title": "RentSlate: Tenant & Rent Management Platform",
-      "category": "Full Stack / Tools",
-      "featured": true,
-      "summary": "Mobile-first web app for landlords to manage properties, rooms, tenants, monthly rent & electricity billing, payments, ledgers, and PDF receipts — built to be simple enough for non-technical users.",
-      "description": "Production-ready multi-role rental management platform (Owner, Manager, Tenant portal) backed by Supabase Postgres with full Row Level Security. A pure, unit-tested billing engine mirrors server-side Postgres functions so balances, credits, and carry-forwards stay consistent client- and server-side.",
-      "architecture": "React 19 + TypeScript SPA ➔ TanStack Query ➔ Supabase (Postgres + Auth + Storage, RLS) ➔ Postgres Billing Functions & Triggers ➔ Edge Functions (WhatsApp / Email Bills) ➔ GitHub Pages CI/CD",
-      "metrics": [
-        "3 Roles: Owner, Manager & Tenant Portal",
-        "Idempotent Monthly Bill Generation",
-        "Row Level Security on Every Table"
-      ],
-      "highlights": [
-        "Monthly billing engine combining rent, metered electricity, late fees and automatic debt/credit carry-forward",
-        "Dated rent revisions, room transfers and move-out settlements without ever overwriting historical bills",
-        "PDF receipts, UPI QR payments, WhatsApp/email bill delivery, ledgers, reports and CSV export",
-        "Installable PWA with dark mode and large touch targets designed for elderly, non-technical landlords"
-      ],
-      "techStack": [
-        "React 19",
-        "TypeScript",
-        "Supabase",
-        "PostgreSQL",
-        "TailwindCSS",
-        "TanStack Query",
-        "Vitest",
-        "GitHub Actions"
-      ],
-      "image": "assets/projects/rentslate.svg",
-      "githubRepo": "VP171097/TenantRentManager",
-      "githubUrl": "https://github.com/VP171097/TenantRentManager",
-      "liveUrl": "https://vp171097.github.io/TenantRentManager/"
     },
     {
       "id": 6,

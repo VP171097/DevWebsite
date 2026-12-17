@@ -22,6 +22,9 @@ const SNAKE_COLORS = ["#f8fafc", "#7dd3fc", "#38bdf8", "#0ea5e9", "#0284c7"];
 const SNAKE_LEN = SNAKE_COLORS.length;
 const SNAKE_STEP_MS = 55;
 
+/** Cell edge in px — GitHub's own calendar sits around this size. */
+const CELL_PX = 11;
+
 /** Counts from 0 up to `target` with an ease-out curve, once `active` flips true. */
 function useCountUp(target, active, duration = 1600) {
   const [value, setValue] = useState(0);
@@ -254,11 +257,11 @@ const GithubContributions = () => {
             </div>
 
             {/* Heatmap — fills the full width, with a snake crawling it */}
-            <div className="w-full">
+            <div className="w-full overflow-x-auto pb-1">
               {/* Month ruler, aligned to the same column grid */}
               <div
                 className="grid gap-[3px] mb-1.5 pl-[26px]"
-                style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
+                style={{ gridTemplateColumns: `repeat(${weeks.length}, ${CELL_PX}px)` }}
               >
                 {weeks.map((_, i) => {
                   const label = monthLabels.find((m) => m.index === i);
@@ -274,13 +277,14 @@ const GithubContributions = () => {
                 })}
               </div>
 
-              <div className="flex gap-[3px] w-full">
+              <div className="flex gap-[3px]">
                 {/* Weekday gutter */}
-                <div className="flex flex-col gap-[3px] shrink-0 w-[23px] justify-between">
+                <div className="flex flex-col gap-[3px] shrink-0 w-[23px]">
                   {["", "Mon", "", "Wed", "", "Fri", ""].map((d, i) => (
                     <span
                       key={i}
-                      className="flex-1 text-[9px] leading-none flex items-center text-neutral-500 dark:text-neutral-400"
+                      style={{ height: CELL_PX }}
+                      className="text-[9px] leading-none flex items-center text-neutral-500 dark:text-neutral-400"
                     >
                       {d}
                     </span>
@@ -289,13 +293,13 @@ const GithubContributions = () => {
 
                 {/* Cell grid */}
                 <div
-                  className="grid gap-[3px] flex-1 min-w-0"
-                  style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
+                  className="grid gap-[3px]"
+                  style={{ gridTemplateColumns: `repeat(${weeks.length}, ${CELL_PX}px)` }}
                 >
                   {weeks.map((week, col) => (
                     <div key={col} className="grid grid-rows-7 gap-[3px]">
                       {week.map((day, row) => {
-                        if (!day) return <span key={row} className="aspect-square" />;
+                        if (!day) return <span key={row} style={{ width: CELL_PX, height: CELL_PX }} />;
 
                         const key = `${col}-${row}`;
                         const snakeAt = snakeIndex.get(key);
@@ -306,8 +310,10 @@ const GithubContributions = () => {
                           <span
                             key={day.date}
                             title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}
-                            className="gh-cell aspect-square rounded-[2px]"
+                            className="gh-cell rounded-[2px]"
                             style={{
+                              width: CELL_PX,
+                              height: CELL_PX,
                               backgroundColor:
                                 snakeAt !== undefined
                                   ? SNAKE_COLORS[snakeAt]
