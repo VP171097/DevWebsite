@@ -4,6 +4,12 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # The Web3Forms access key is a publishable client credential: the form
+  # posts straight from the browser, so Vite inlines it into the bundle and
+  # it is visible to anyone either way. It is not a secret, and secrets
+  # scanning must not fail the build over it. Spam is handled by Web3Forms'
+  # own protection, not by hiding this value.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_WEB3FORMS_ACCESS_KEY"
 
 # Single-page app: every path serves index.html. The notes view is a query
 # param (?page=notes), but this keeps any other URL from 404ing.
