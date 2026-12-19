@@ -5,12 +5,16 @@ import react from "@vitejs/plugin-react-swc";
 
 // https://vite.dev/config/
 export default defineConfig(() => {
-  const repoName = process.env.GITHUB_REPOSITORY
-    ? `/${process.env.GITHUB_REPOSITORY.split("/")[1]}/`
-    : "./";
+  // Netlify (and any root-domain host) serves from "/", GitHub Pages from
+  // "/<repo>/", and a bare local build falls back to relative paths.
+  const base = process.env.NETLIFY
+    ? "/"
+    : process.env.GITHUB_REPOSITORY
+      ? `/${process.env.GITHUB_REPOSITORY.split("/")[1]}/`
+      : "./";
 
   return {
-    base: repoName,
+    base,
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
